@@ -1,0 +1,2 @@
+[console_scripts]
+youtube-cleaner = youtube_cleaner.cli.app:app_main

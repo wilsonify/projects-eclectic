@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-cleaner"
+version = "3.0.0"
+description = "Clean and retrain your YouTube recommendation profile using browser automation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "playwright>=1.40",
+    "rich>=13.0",
+    "typer>=0.9",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+api = [
+    "google-api-python-client>=2.0",
+    "google-auth-oauthlib>=1.0",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+youtube-cleaner = "youtube_cleaner.cli.app:app_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
