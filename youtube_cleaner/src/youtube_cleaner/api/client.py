@@ -266,16 +266,15 @@ class YouTubeAPIClient:
     # ------------------------------------------------------------------
 
     @retry_api_call()
-    def unsubscribe(self, subscription_id: str, dry_run: bool) -> bool:
+    def unsubscribe(self, subscription_id: str, dry_run: bool) -> None:
         """Delete a subscription by its resource id."""
         if dry_run:
             logging.info(
                 "[DRY-RUN] Would unsubscribe subscription id=%s", subscription_id
             )
-            return True
+            return
         self._service().subscriptions().delete(id=subscription_id).execute()
         rate_limit_sleep(self.rate_limit_seconds)
-        return True
 
     # ------------------------------------------------------------------
     # Liked videos
@@ -345,11 +344,10 @@ class YouTubeAPIClient:
         return liked_videos
 
     @retry_api_call()
-    def remove_like(self, video_id: str, dry_run: bool) -> bool:
+    def remove_like(self, video_id: str, dry_run: bool) -> None:
         """Set a liked video's rating to *none*."""
         if dry_run:
             logging.info("[DRY-RUN] Would remove like from video id=%s", video_id)
-            return True
+            return
         self._service().videos().rate(id=video_id, rating="none").execute()
         rate_limit_sleep(self.rate_limit_seconds)
-        return True

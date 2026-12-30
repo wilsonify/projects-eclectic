@@ -191,9 +191,9 @@ def clean_subscriptions(
         if _confirm_operation("Proceed with bulk unsubscribe?", assume_yes):
             for target in targets:
                 try:
-                    if api.unsubscribe(target["subscription_id"], dry_run):
-                        metrics.subscriptions_removed += 1
-                        removed_ids.add(target.get("channel_id", ""))
+                    api.unsubscribe(target["subscription_id"], dry_run)
+                    metrics.subscriptions_removed += 1
+                    removed_ids.add(target.get("channel_id", ""))
                 except HttpError as exc:
                     logging.error(
                         "Failed to unsubscribe from %s: %s",

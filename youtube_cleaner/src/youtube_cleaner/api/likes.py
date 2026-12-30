@@ -79,8 +79,8 @@ def clean_likes(
         if not vid:
             continue
         try:
-            if api.remove_like(vid, dry_run):
-                metrics.likes_removed += 1
+            api.remove_like(vid, dry_run)
+            metrics.likes_removed += 1
         except HttpError as exc:
             logging.error(
                 "Failed removing like for '%s': %s", item.get("title"), exc

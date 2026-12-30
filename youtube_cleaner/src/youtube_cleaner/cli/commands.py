@@ -118,7 +118,6 @@ def main() -> int:
                 assume_yes=args.yes,
                 dry_run=args.dry_run,
                 headless=args.headless,
-                user_data_dir=user_data_dir,
                 rate_limit_seconds=args.rate_limit_seconds,
                 metrics=metrics,
             )
@@ -131,7 +130,6 @@ def main() -> int:
                 assume_yes=args.yes,
                 dry_run=args.dry_run,
                 headless=args.headless,
-                user_data_dir=user_data_dir,
                 rate_limit_seconds=args.rate_limit_seconds,
                 metrics=metrics,
             )

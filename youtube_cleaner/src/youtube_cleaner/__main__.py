@@ -2,4 +2,4 @@
 
 from youtube_cleaner.cli.app import app_main
 
-raise SystemExit(app_main())
+app_main()
